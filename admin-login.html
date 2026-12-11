@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login | Roommate Finder - RCPIT Shirpur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a class="brand-logo" href="index.html">
+        <span class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+        </span>
+        <span>Roommate Finder <small style="font-weight:600; color:var(--primary-600); font-size:0.8rem;">Admin</small></span>
+      </a>
+      <a class="btn btn-secondary btn-sm" href="index.html">&larr; Back to Student Site</a>
+    </div>
+  </header>
+
+  <main class="auth-wrapper">
+    <div class="container" style="display:flex; flex-direction:column; align-items:center;">
+      <div id="supabase-config-warning" class="alert" style="max-width:470px; width:100%;"></div>
+
+      <section class="auth-card">
+        <div class="auth-header">
+          <span class="section-tag" style="margin-bottom:0.65rem;">Authorized Personnel Only</span>
+          <h1>Administrator Sign In</h1>
+          <p>Roommate Finder &bull; RCPIT Shirpur Admin Portal</p>
+        </div>
+
+        <div id="admin-login-alert" class="alert" role="alert"></div>
+
+        <form id="admin-login-form" novalidate>
+          <div class="form-group">
+            <label for="admin-email">Administrator Email <span class="required-star">*</span></label>
+            <input type="email" id="admin-email" placeholder="admin@rcpit.ac.in" required autocomplete="username" />
+          </div>
+
+          <div class="form-group">
+            <label for="admin-password">Password <span class="required-star">*</span></label>
+            <input type="password" id="admin-password" placeholder="Enter admin password" required autocomplete="current-password" />
+          </div>
+
+          <div style="display:flex; justify-content:flex-end; margin-bottom:1.1rem;">
+            <button id="forgot-password-toggle" type="button" style="background:none; border:none; color:var(--primary-600); font-size:0.86rem; font-weight:600; cursor:pointer;">
+              Forgot password?
+            </button>
+          </div>
+
+          <button id="admin-login-btn" type="submit" class="btn btn-primary" style="width:100%;">
+            Sign In to Admin Panel
+          </button>
+        </form>
+
+        <!-- Forgot Password Panel -->
+        <form id="admin-reset-form" style="display:none; margin-top:1.25rem; padding-top:1.25rem; border-top:1px solid var(--border-light);" novalidate>
+          <h3 style="font-size:1rem; color:var(--primary-900); margin-bottom:0.35rem;">Reset Admin Password</h3>
+          <p class="input-hint" style="margin-bottom:0.85rem;">Enter your registered administrator email to receive a password reset link.</p>
+          <div class="form-group">
+            <label for="reset-email">Admin Email</label>
+            <input type="email" id="reset-email" placeholder="admin@rcpit.ac.in" required />
+          </div>
+          <div style="display:flex; gap:0.65rem;">
+            <button id="reset-cancel-btn" type="button" class="btn btn-secondary btn-sm">Cancel</button>
+            <button id="reset-submit-btn" type="submit" class="btn btn-primary btn-sm">Send Reset Link</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="js/pages/adminLogin.js"></script>
+</body>
+</html>

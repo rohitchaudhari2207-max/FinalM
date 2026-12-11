@@ -5,6 +5,11 @@ document.addEventListener('DOMContentLoaded', async () => {
   await initLayout('login');
   await redirectIfAuthenticated('dashboard.html');
 
+  const initialParams = new URLSearchParams(window.location.search);
+  if (initialParams.get('suspended') === '1') {
+    showAlert('login-alert', 'Your account has been suspended by an administrator.', 'error');
+  }
+
   const form = document.getElementById('login-form');
   const submitBtn = document.getElementById('login-submit-btn');
 

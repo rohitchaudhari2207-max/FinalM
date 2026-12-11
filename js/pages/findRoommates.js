@@ -70,7 +70,10 @@ function renderRoommates() {
               <div class="roommate-identity">
                 <div class="avatar-circle">${escapeHtml(getInitials(r.full_name))}</div>
                 <div>
-                  <h3 class="roommate-name">${escapeHtml(r.full_name)}</h3>
+                  <h3 class="roommate-name">
+                    ${escapeHtml(r.full_name)}
+                    ${r.is_verified ? `<span class="verified-pill" title="Verified Student">&#10003; Verified</span>` : ''}
+                  </h3>
                   <div class="roommate-meta">${escapeHtml(r.age)} yrs &bull; ${escapeHtml(r.preferred_location)}</div>
                 </div>
               </div>
@@ -147,7 +150,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     return;
   }
 
-  allProfiles = data || [];
+  allProfiles = (data || []).filter((p) => p.account_status !== 'suspended');
   renderRoommates();
 
   const filterForm = document.getElementById('filter-form');

@@ -42,6 +42,20 @@ export async function requireAuth(redirectTo = 'login.html') {
     window.location.href = `${redirectTo}?next=${next}`;
     return null;
   }
+
+  const supabase = getSupabaseClient();
+  const { data: prof } = await supabase
+    .from('profiles')
+    .select('account_status')
+    .eq('id', session.user.id)
+    .maybeSingle();
+
+  if (prof?.account_status === 'suspended') {
+    await supabase.auth.signOut();
+    window.location.href = `${redirectTo}?suspended=1`;
+    return null;
+  }
+
   return session.user;
 }
 
@@ -134,10 +148,41 @@ export async function loginUser({ email, password }) {
     if (/email not confirmed/i.test(error.message)) {
       return { error: 'Please confirm your email address before logging in.' };
     }
+    if (/banned|suspended/i.test(error.message)) {
+      return { error: 'Your account has been suspended by an administrator.' };
+    }
     return { error: error.message };
   }
 
+  const { data: prof } = await supabase
+    .from('profiles')
+    .select('account_status')
+    .eq('id', data.user.id)
+    .maybeSingle();
+
+  if (prof?.account_status === 'suspended') {
+    await supabase.auth.signOut();
+    return { error: 'Your account has been suspended by an administrator.' };
+  }
+
   return { user: data.user, session: data.session };
+}
+
+export async function requestPasswordReset(email, redirectPath = 'admin-login.html') {
+  const supabase = getSupabaseClient();
+  if (!supabase) {
+    return { error: 'Supabase is not configured.' };
+  }
+  const trimmedEmail = String(email || '').trim().toLowerCase();
+  if (!validateEmail(trimmedEmail)) {
+    return { error: 'Please enter a valid email address.' };
+  }
+  const redirectTo = `${window.location.origin}/${redirectPath}`;
+  const { error } = await supabase.auth.resetPasswordForEmail(trimmedEmail, { redirectTo });
+  if (error) {
+    return { error: error.message };
+  }
+  return { ok: true };
 }
 
 export async function logoutUser(redirectTo = 'login.html') {

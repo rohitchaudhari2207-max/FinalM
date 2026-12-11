@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | Roommate Finder - RCPIT Shirpur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="admin-shell">
+    <!-- Responsive Sidebar -->
+    <aside id="admin-sidebar" class="admin-sidebar" aria-label="Admin Navigation">
+      <div class="admin-brand">
+        <span class="brand-icon" style="width:36px; height:36px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+        </span>
+        <div>
+          <div class="admin-brand-title">Roommate Finder</div>
+          <div class="admin-brand-sub">RCPIT Shirpur Admin</div>
+        </div>
+      </div>
+
+      <ul class="admin-nav">
+        <li>
+          <button class="admin-nav-btn active" data-section="overview" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+            Dashboard
+          </button>
+        </li>
+        <li>
+          <button class="admin-nav-btn" data-section="students" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            Student Management
+          </button>
+        </li>
+        <li>
+          <button class="admin-nav-btn" data-section="profiles" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            Profile Management
+          </button>
+        </li>
+        <li>
+          <button class="admin-nav-btn" data-section="reports" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            Reports &amp; Complaints
+          </button>
+        </li>
+        <li>
+          <button class="admin-nav-btn" data-section="locations" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            Location Management
+          </button>
+        </li>
+        <li>
+          <button class="admin-nav-btn" data-section="logs" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+            Activity Logs
+          </button>
+        </li>
+        <li>
+          <button class="admin-nav-btn" data-section="settings" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            Settings
+          </button>
+        </li>
+        <li style="margin-top:0.75rem; padding-top:0.75rem; border-top:1px solid rgba(255,255,255,0.12);">
+          <button id="admin-logout-btn" class="admin-nav-btn logout-btn" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+            Logout
+          </button>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Main Admin Area -->
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div style="display:flex; align-items:center; gap:0.85rem;">
+          <button id="admin-mobile-toggle" class="admin-mobile-toggle" type="button" aria-label="Toggle Sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div>
+            <h1 id="admin-section-title" style="font-size:1.25rem; color:var(--primary-900);">Dashboard Overview</h1>
+            <p id="admin-user-label" class="input-hint">Verifying administrator session...</p>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:0.75rem;">
+          <button id="admin-refresh-btn" class="btn btn-secondary btn-sm" type="button">Refresh Data</button>
+          <a class="btn btn-primary btn-sm" href="index.html" target="_blank" rel="noopener">View Live Site</a>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <div id="admin-alert" class="alert" role="alert"></div>
+
+        <div id="admin-loading">
+          <div class="spinner"></div>
+          <p style="text-align:center; color:var(--text-muted);">Loading administrator data from Supabase...</p>
+        </div>
+
+        <div id="admin-sections" style="display:none;">
+          <!-- 1. OVERVIEW SECTION -->
+          <section id="section-overview" class="admin-section">
+            <div class="admin-stats-grid">
+              <div class="admin-stat-card">
+                <div>
+                  <div class="stat-label">Total Registered Students</div>
+                  <div id="stat-total-students" class="stat-value">0</div>
+                </div>
+                <div class="admin-stat-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+                </div>
+              </div>
+
+              <div class="admin-stat-card">
+                <div>
+                  <div class="stat-label">Total Active Students</div>
+                  <div id="stat-active-students" class="stat-value">0</div>
+                </div>
+                <div class="admin-stat-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+              </div>
+
+              <div class="admin-stat-card">
+                <div>
+                  <div class="stat-label">Total Student Profiles</div>
+                  <div id="stat-total-profiles" class="stat-value">0</div>
+                </div>
+                <div class="admin-stat-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                </div>
+              </div>
+
+              <div class="admin-stat-card">
+                <div>
+                  <div class="stat-label">Total Roommate Preferences</div>
+                  <div id="stat-total-preferences" class="stat-value">0</div>
+                </div>
+                <div class="admin-stat-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line></svg>
+                </div>
+              </div>
+
+              <div class="admin-stat-card">
+                <div>
+                  <div class="stat-label">Total Verified Students</div>
+                  <div id="stat-verified-students" class="stat-value">0</div>
+                </div>
+                <div class="admin-stat-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                </div>
+              </div>
+
+              <div class="admin-stat-card">
+                <div>
+                  <div class="stat-label">Total Reported Users</div>
+                  <div id="stat-reported-users" class="stat-value">0</div>
+                </div>
+                <div class="admin-stat-icon" style="background:#fef2f2; color:#dc2626;">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="charts-grid">
+              <div class="chart-card">
+                <h3>Student Registrations Over Time</h3>
+                <div class="chart-box"><canvas id="chart-registrations"></canvas></div>
+              </div>
+              <div id="gender-chart-card" class="chart-card">
+                <h3>Gender Distribution</h3>
+                <div class="chart-box"><canvas id="chart-gender"></canvas></div>
+              </div>
+              <div class="chart-card">
+                <h3>Student Profiles by Location</h3>
+                <div class="chart-box"><canvas id="chart-locations"></canvas></div>
+              </div>
+              <div class="chart-card">
+                <h3>Monthly User Activity</h3>
+                <div class="chart-box"><canvas id="chart-activity"></canvas></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. STUDENT MANAGEMENT SECTION -->
+          <section id="section-students" class="admin-section" hidden>
+            <div class="table-card">
+              <div class="table-toolbar">
+                <div class="form-group" style="margin-bottom:0; flex:1; min-width:190px;">
+                  <label for="student-search">Search Name or Email</label>
+                  <input type="text" id="student-search" placeholder="Search student..." />
+                </div>
+                <div class="form-group" style="margin-bottom:0; min-width:140px;">
+                  <label for="student-gender-filter">Gender</label>
+                  <select id="student-gender-filter">
+                    <option value="">All Genders</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Non-binary">Non-binary</option>
+                    <option value="Prefer not to say">Prefer not to say</option>
+                  </select>
+                </div>
+                <div class="form-group" style="margin-bottom:0; min-width:160px;">
+                  <label for="student-location-filter">Location</label>
+                  <input type="text" id="student-location-filter" placeholder="Filter location..." />
+                </div>
+                <div class="form-group" style="margin-bottom:0; min-width:155px;">
+                  <label for="student-date-filter">Registered After</label>
+                  <input type="date" id="student-date-filter" />
+                </div>
+                <button id="student-filter-reset" class="btn btn-secondary btn-sm" type="button">Reset</button>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Student</th>
+                      <th>Email</th>
+                      <th>Location &amp; Gender</th>
+                      <th>Registered</th>
+                      <th>Verified</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="students-table-body"></tbody>
+                </table>
+              </div>
+              <div id="students-pagination" class="pagination-bar"></div>
+            </div>
+          </section>
+
+          <!-- 3. PROFILE MANAGEMENT SECTION -->
+          <section id="section-profiles" class="admin-section" hidden>
+            <div class="table-card">
+              <div class="table-toolbar">
+                <div class="form-group" style="margin-bottom:0; flex:1; min-width:190px;">
+                  <label for="profile-search">Search Profiles</label>
+                  <input type="text" id="profile-search" placeholder="Search by name, bio, food, study..." />
+                </div>
+                <div class="form-group" style="margin-bottom:0; min-width:160px;">
+                  <label for="profile-location-filter">Location</label>
+                  <input type="text" id="profile-location-filter" placeholder="Filter location..." />
+                </div>
+                <div class="form-group" style="margin-bottom:0; width:130px;">
+                  <label for="profile-min-budget">Min Budget</label>
+                  <input type="number" id="profile-min-budget" min="0" placeholder="Min ₹" />
+                </div>
+                <div class="form-group" style="margin-bottom:0; width:130px;">
+                  <label for="profile-max-budget">Max Budget</label>
+                  <input type="number" id="profile-max-budget" min="0" placeholder="Max ₹" />
+                </div>
+                <button id="profile-filter-reset" class="btn btn-secondary btn-sm" type="button">Reset</button>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Name &amp; Age</th>
+                      <th>Location</th>
+                      <th>Budget</th>
+                      <th>Food &amp; Study</th>
+                      <th>Sleep, Smoke &amp; Clean</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="profiles-table-body"></tbody>
+                </table>
+              </div>
+              <div id="profiles-pagination" class="pagination-bar"></div>
+            </div>
+          </section>
+
+          <!-- 4. REPORTS & COMPLAINTS SECTION -->
+          <section id="section-reports" class="admin-section" hidden>
+            <div class="table-card">
+              <div class="table-toolbar">
+                <div class="form-group" style="margin-bottom:0; min-width:180px;">
+                  <label for="report-status-filter">Report Status</label>
+                  <select id="report-status-filter">
+                    <option value="">All Statuses</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Under Review">Under Review</option>
+                    <option value="Resolved">Resolved</option>
+                  </select>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Reported Student</th>
+                      <th>Reporter</th>
+                      <th>Reason &amp; Description</th>
+                      <th>Status</th>
+                      <th>Submitted</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="reports-table-body"></tbody>
+                </table>
+              </div>
+              <div id="reports-pagination" class="pagination-bar"></div>
+            </div>
+          </section>
+
+          <!-- 5. LOCATION MANAGEMENT SECTION -->
+          <section id="section-locations" class="admin-section" hidden>
+            <div class="table-card">
+              <div class="table-toolbar">
+                <h3 style="font-size:1.05rem; color:var(--primary-900);">Student Locations Overview</h3>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Location Name</th>
+                      <th>Total Students in Location</th>
+                      <th>Available Roommate Profiles</th>
+                      <th>Verified Students</th>
+                    </tr>
+                  </thead>
+                  <tbody id="locations-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- 6. ACTIVITY LOGS SECTION -->
+          <section id="section-logs" class="admin-section" hidden>
+            <div class="table-card">
+              <div class="table-toolbar">
+                <h3 style="font-size:1.05rem; color:var(--primary-900);">Administrator Activity Logs</h3>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Action</th>
+                      <th>Details</th>
+                      <th>Administrator</th>
+                      <th>Date &amp; Time</th>
+                    </tr>
+                  </thead>
+                  <tbody id="logs-table-body"></tbody>
+                </table>
+              </div>
+              <div id="logs-pagination" class="pagination-bar"></div>
+            </div>
+          </section>
+
+          <!-- 7. SETTINGS SECTION -->
+          <section id="section-settings" class="admin-section" hidden>
+            <div class="grid-2">
+              <article class="card">
+                <h3 style="margin-bottom:0.85rem;">Administrator Account</h3>
+                <div id="admin-settings-account" class="detail-list" style="grid-template-columns:1fr;"></div>
+                <div style="margin-top:1.25rem;">
+                  <button id="admin-send-reset-btn" class="btn btn-secondary btn-sm" type="button">Send Password Reset Email</button>
+                </div>
+              </article>
+
+              <article class="card">
+                <h3 style="margin-bottom:0.85rem;">Security &amp; Backend Status</h3>
+                <div id="admin-settings-security" class="detail-list" style="grid-template-columns:1fr;"></div>
+              </article>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Shared Detail / View Modal -->
+  <div id="admin-detail-modal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="admin-detail-title">
+      <div class="modal-header">
+        <h3 id="admin-detail-title">Details</h3>
+        <button id="admin-detail-close" type="button" class="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div id="admin-detail-body"></div>
+    </div>
+  </div>
+
+  <!-- Shared Confirmation Modal -->
+  <div id="admin-confirm-modal" class="modal-backdrop" hidden>
+    <div class="modal-card" style="max-width:440px;" role="dialog" aria-modal="true" aria-labelledby="admin-confirm-title">
+      <div class="modal-header">
+        <h3 id="admin-confirm-title">Confirm Action</h3>
+        <button id="admin-confirm-close" type="button" class="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <p id="admin-confirm-message" style="color:var(--text-secondary); margin-bottom:1.25rem;"></p>
+      <div style="display:flex; justify-content:flex-end; gap:0.75rem;">
+        <button id="admin-confirm-cancel" type="button" class="btn btn-secondary btn-sm">Cancel</button>
+        <button id="admin-confirm-ok" type="button" class="btn btn-danger btn-sm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/pages/adminDashboard.js"></script>
+</body>
+</html>
