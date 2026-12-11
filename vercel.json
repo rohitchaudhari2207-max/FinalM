@@ -1,5 +1,7 @@
 {
   "version": 2,
+  "buildCommand": "node scripts/generate-config.js",
+  "outputDirectory": ".",
   "cleanUrls": false,
   "trailingSlash": false
 }
