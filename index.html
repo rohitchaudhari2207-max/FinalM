@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roommate Finder | Find Your Perfect Student Roommate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-badge">Built for College Students &bull; Smart Preference Matching</span>
+          <h1>Find Your Perfect Roommate</h1>
+          <p class="hero-lead">
+            Roommate Finder helps students discover compatible roommates based on shared budget, preferred location, food preferences, study habits, sleeping schedule, and daily lifestyle.
+          </p>
+          <div class="hero-cta">
+            <a href="find-roommates.html" class="btn btn-secondary btn-lg">Find Roommates</a>
+            <a href="profile.html" class="btn btn-outline-white btn-lg">Create Profile</a>
+          </div>
+        </div>
+
+        <div class="hero-preview-card" aria-label="Compatibility Score Preview">
+          <div class="preview-header">
+            <div class="preview-user">
+              <div class="preview-avatar">AR</div>
+              <div>
+                <div style="font-weight:700; color:var(--primary-900);">Aarav &amp; Rohan</div>
+                <div style="font-size:0.84rem; color:var(--text-muted);">Compatibility Breakdown</div>
+              </div>
+            </div>
+            <span class="preview-score-pill">92% Match</span>
+          </div>
+
+          <div class="preview-weights">
+            <div>
+              <div class="weight-row"><span>Location Match</span><strong>20%</strong></div>
+              <div class="weight-bar"><div class="weight-fill" style="width:100%;"></div></div>
+            </div>
+            <div>
+              <div class="weight-row"><span>Budget Overlap</span><strong>20%</strong></div>
+              <div class="weight-bar"><div class="weight-fill" style="width:95%;"></div></div>
+            </div>
+            <div>
+              <div class="weight-row"><span>Food &amp; Study Habits</span><strong>30%</strong></div>
+              <div class="weight-bar"><div class="weight-fill" style="width:90%;"></div></div>
+            </div>
+            <div>
+              <div class="weight-row"><span>Sleep, Smoking &amp; Cleanliness</span><strong>30%</strong></div>
+              <div class="weight-bar"><div class="weight-fill" style="width:88%;"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container" style="margin-top: 1.5rem;">
+      <div id="supabase-config-warning" class="alert"></div>
+    </div>
+
+    <!-- How It Works Section -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">How It Works</span>
+          <h2>Three Simple Steps to a Better Shared Space</h2>
+          <p>Skip random group chats and find a student whose daily routine genuinely fits yours.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card card-hover">
+            <div class="step-number">1</div>
+            <h3>Register &amp; Verify</h3>
+            <p>Create your student account securely using Supabase Authentication with email and password protection.</p>
+          </article>
+
+          <article class="card card-hover">
+            <div class="step-number">2</div>
+            <h3>Create Your Profile</h3>
+            <p>Add your budget range, preferred campus locality, food habits, study routine, sleep schedule, and cleanliness level.</p>
+          </article>
+
+          <article class="card card-hover">
+            <div class="step-number">3</div>
+            <h3>Match &amp; Connect</h3>
+            <p>Filter real student profiles, inspect weighted compatibility percentages, and reach out to your best matches.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Core Features</span>
+          <h2>Designed Around Real Student Priorities</h2>
+          <p>Every filter and compatibility weight targets the factors that matter most when sharing accommodation.</p>
+        </div>
+
+        <div class="grid-4">
+          <article class="card card-hover">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </div>
+            <h3>Multi-Criteria Filters</h3>
+            <p>Filter roommates simultaneously by location, min/max budget, gender, food, study, sleep, and smoking preferences.</p>
+          </article>
+
+          <article class="card card-hover">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 20V10"></path>
+                <path d="M18 20V4"></path>
+                <path d="M6 20v-4"></path>
+              </svg>
+            </div>
+            <h3>Compatibility Score</h3>
+            <p>Transparent, rule-based 100% compatibility scoring across 7 weighted lifestyle parameters without black-box guesses.</p>
+          </article>
+
+          <article class="card card-hover">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </div>
+            <h3>Row Level Security</h3>
+            <p>Powered by Supabase PostgreSQL RLS so students can only create, edit, or delete their own profile and preferences.</p>
+          </article>
+
+          <article class="card card-hover">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+              </svg>
+            </div>
+            <h3>Mobile-First Design</h3>
+            <p>Clean blue-and-white interface tailored for quick browsing on laptops, tablets, and smartphones.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="module" src="js/pages/home.js"></script>
+</body>
+</html>

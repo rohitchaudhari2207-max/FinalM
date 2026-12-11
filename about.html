@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us | Roommate Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <h1>About Roommate Finder</h1>
+        <p>A 3rd-Semester Computer Engineering project built to make student housing matches smarter and stress-free.</p>
+      </div>
+    </section>
+
+    <section class="page-content">
+      <div class="container">
+        <div class="grid-2" style="margin-bottom:2rem;">
+          <article class="card">
+            <h2 style="color:var(--primary-900); margin-bottom:0.65rem;">Project Objective</h2>
+            <p style="margin-bottom:0.85rem;">
+              Moving to a new city or college campus is exciting, but finding a compatible roommate often relies on unorganized messaging groups and guesswork. Roommate Finder solves this by giving students a structured platform to share their budget, location, food habits, study habits, sleeping schedule, smoking preference, and cleanliness standards.
+            </p>
+            <p>
+              Our rule-based compatibility engine computes an explainable 0–100% match score so students can focus on roommates who truly match their day-to-day lifestyle.
+            </p>
+          </article>
+
+          <article class="card">
+            <h2 style="color:var(--primary-900); margin-bottom:0.65rem;">Technology Stack</h2>
+            <div class="detail-list" style="grid-template-columns:1fr;">
+              <div class="detail-item">
+                <div class="detail-label">Frontend</div>
+                <div class="detail-value">HTML5, CSS3, Vanilla JavaScript (ES Modules)</div>
+              </div>
+              <div class="detail-item">
+                <div class="detail-label">Backend &amp; Database</div>
+                <div class="detail-value">Supabase PostgreSQL with Row Level Security (RLS)</div>
+              </div>
+              <div class="detail-item">
+                <div class="detail-label">Authentication</div>
+                <div class="detail-value">Supabase Auth (JWT Sessions &amp; Protected Routes)</div>
+              </div>
+              <div class="detail-item" style="border-bottom:none;">
+                <div class="detail-label">Academic Context</div>
+                <div class="detail-value">3rd-Semester Computer Engineering College Project</div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <section class="card">
+          <h2 style="color:var(--primary-900); margin-bottom:0.45rem;">How Compatibility Is Calculated</h2>
+          <p style="margin-bottom:1.25rem; color:var(--text-secondary);">
+            Roommate Finder uses a transparent, deterministic weighted scoring model (totaling 100%) with no black-box AI:
+          </p>
+          <div class="grid-4">
+            <div class="stat-card">
+              <div class="stat-label">Preferred Location</div>
+              <div class="stat-value">20%</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Budget Overlap</div>
+              <div class="stat-value">20%</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Food Preference</div>
+              <div class="stat-value">15%</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Study Habits</div>
+              <div class="stat-value">15%</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Sleeping Schedule</div>
+              <div class="stat-value">10%</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Smoking Preference</div>
+              <div class="stat-value">10%</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Cleanliness</div>
+              <div class="stat-value">10%</div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="module">
+    import { initLayout } from './js/ui.js';
+    document.addEventListener('DOMContentLoaded', () => initLayout('about'));
+  </script>
+</body>
+</html>

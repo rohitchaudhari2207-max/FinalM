@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard | Roommate Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container dashboard-top" style="margin-bottom:0;">
+        <div>
+          <h1 id="welcome-heading">Student Dashboard</h1>
+          <p id="student-email-subtitle">Loading your account...</p>
+        </div>
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+          <a href="profile.html" class="btn btn-secondary">Edit Profile</a>
+          <a href="find-roommates.html" class="btn btn-outline-white">Find Roommates</a>
+          <button id="dashboard-logout-btn" type="button" class="btn btn-danger">Logout</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-content">
+      <div class="container">
+        <div id="supabase-config-warning" class="alert"></div>
+        <div id="dashboard-alert" class="alert" role="alert"></div>
+
+        <div id="dashboard-loading">
+          <div class="spinner"></div>
+          <p style="text-align:center; color:var(--text-muted);">Loading your dashboard and roommate matches...</p>
+        </div>
+
+        <div id="dashboard-content" style="display:none;">
+          <div id="missing-fields-box"></div>
+
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="stat-label">Profile Completion</div>
+              <div id="completion-percent" class="stat-value">0%</div>
+              <div class="progress-track">
+                <div id="completion-bar" class="progress-fill" style="width:0%;"></div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-label">Status</div>
+              <div id="completion-status-text" class="stat-value" style="font-size:1.2rem; margin-top:0.35rem;">Checking...</div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-label">Active Student Profiles</div>
+              <div id="available-roommates-count" class="stat-value">0</div>
+              <p class="input-hint" style="margin-top:0.25rem;">Available for compatibility matching</p>
+            </div>
+          </div>
+
+          <section class="card" style="margin-bottom:2.25rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1.25rem;">
+              <h2 style="font-size:1.25rem; color:var(--primary-900);">Your Profile Details</h2>
+              <a href="profile.html" class="btn btn-secondary btn-sm">Edit Profile &amp; Preferences</a>
+            </div>
+            <div id="dashboard-profile-details"></div>
+          </section>
+
+          <section>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1.25rem;">
+              <div>
+                <h2 style="font-size:1.3rem; color:var(--primary-900);">Suggested Roommates For You</h2>
+                <p class="input-hint">Top matches ranked by your weighted compatibility score</p>
+              </div>
+              <a href="find-roommates.html" class="btn btn-primary btn-sm">Explore All Roommates</a>
+            </div>
+            <div id="suggested-roommates"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="module" src="js/pages/dashboard.js"></script>
+</body>
+</html>
